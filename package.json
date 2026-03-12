@@ -1,0 +1,26 @@
+{
+  "name": "qa-api-bdd",
+  "version": "1.0.0",
+  "description": "Framework de pruebas API con BDD (Cucumber + Gherkin) y Playwright sobre The Movie Database API",
+  "type": "module",
+"scripts": {
+  "test": "node --loader ts-node/esm node_modules/@cucumber/cucumber/bin/cucumber.js --import src/**/*.ts",
+  "test:movies": "node --loader ts-node/esm node_modules/@cucumber/cucumber/bin/cucumber.js --tags @movies --import src/**/*.ts",
+  "test:auth": "node --loader ts-node/esm node_modules/@cucumber/cucumber/bin/cucumber.js --tags @auth --import src/**/*.ts",
+  "test:search": "node --loader ts-node/esm node_modules/@cucumber/cucumber/bin/cucumber.js --tags @search --import src/**/*.ts",
+  "test:smoke": "node --loader ts-node/esm node_modules/@cucumber/cucumber/bin/cucumber.js --tags @smoke --import src/**/*.ts",
+  "test:regression": "node --loader ts-node/esm node_modules/@cucumber/cucumber/bin/cucumber.js --tags @regression --import src/**/*.ts",
+  "typecheck": "tsc --noEmit"
+},
+  "dependencies": {
+    "@cucumber/cucumber": "^12.7.0",
+    "@playwright/test": "^1.41.0",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.3.3"
+  }
+}
